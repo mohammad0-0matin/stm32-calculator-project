@@ -26,7 +26,7 @@
  * Set to 0 for active-high CS1/CS2 (standard KS0108B).
  * Set to 1 if Proteus AMPIRE128X64 expects active-low CS1/CS2.
  */
-#define GLCD_CS_ACTIVE_LOW 0
+#define GLCD_CS_ACTIVE_LOW 1
 
 void GLCD_Init(void);
 void GLCD_Clear(void);
