@@ -21,7 +21,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "calculator.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -87,7 +87,7 @@ int main(void)
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   /* USER CODE BEGIN 2 */
-
+  Calc_Init();
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -97,6 +97,7 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+    Calc_Update();
   }
   /* USER CODE END 3 */
 }
@@ -221,12 +222,20 @@ static void MX_GPIO_Init(void)
   HAL_NVIC_EnableIRQ(EXTI15_10_IRQn);
 
   /* USER CODE BEGIN MX_GPIO_Init_2 */
-
+  /* Ensure Sine (PC11) and Cosine (PC12) match active-low EXTI wiring */
+  GPIO_InitStruct.Pin = Sine_Pin | Cosine_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_IT_FALLING;
+  GPIO_InitStruct.Pull = GPIO_PULLUP;
+  HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
+  __HAL_GPIO_EXTI_CLEAR_IT(Sine_Pin | Cosine_Pin);
   /* USER CODE END MX_GPIO_Init_2 */
 }
 
 /* USER CODE BEGIN 4 */
-
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
+{
+  Calc_NotifyTrigInterrupt(GPIO_Pin);
+}
 /* USER CODE END 4 */
 
 /**
