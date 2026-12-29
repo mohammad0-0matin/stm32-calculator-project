@@ -1,0 +1,24 @@
+# STM32CubeIDE Workspace & Build Outputs
+STM32_Workspace/
+Debug/
+Release/
+*.o
+*.d
+*.elf
+*.map
+*.list
+*.bin
+*.hex
+*.su
+*.cyclo
+
+# IDE Metadata
+.metadata/
+*.launch
+
+# Proteus Backups
+*.pdsbak
+Last Loaded *.pdsbak
+
+# Optional: remove the # below if you don't want matn.txt on GitHub
+matn.txt
